@@ -2,7 +2,7 @@
 name: leoforge-design
 description: Design, critique, refine, and implement distinctive, usable interfaces by deriving a coherent visual language from the actual product, audience, content, platform, and task. Use for UI/UX, interaction, responsive layout, visual systems, app and website design, or eliminating generic AI-generated patterns. No default palette, brand, industry, typography, layout, or technology stack. Not for backend-only tasks.
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # LeoForge Design · 设计决策方法
@@ -26,11 +26,11 @@ metadata:
 ## 工作流程
 
 1. **观察与定界**：当前屏幕、使用者、关键任务、内容量与极值、平台、现有设计源，区分局部精修、全新设计、重设计与仅评审。不要求每次小修都走完整流程。
-2. **定义方向**：用任务、人物、情境、气质、视觉载体和可记忆的业务细节来描述方向。重大视觉变化可对比两种真实方向；用户已给定或授权自由创作时直接推进。参考 [visual-system.md](references/visual-system.md)。
+2. **定义方向**：用任务、人物、情境、气质、视觉载体、目标语言排版策略（含 CJK 字体栈序与字阶跨度）和可记忆的业务细节来描述方向。重大视觉变化可对比两种真实方向；用户已给定或授权自由创作时直接推进。参考 [visual-system.md](references/visual-system.md)。
 3. **选择表面模式**：操作、阅读、说服、体验等可并存；参考 [product-patterns.md](references/product-patterns.md)，不套固定布局。
 4. **确定结构与状态**：以实际使用流程安排导航、内容、控件、反馈和异常。根据范围使用 [workflow.md](references/workflow.md) 的设计先行契约。
-5. **实现与打磨**：复用现有组件或平台原生能力，必要时构建产品专用组件。先解决结构、尺寸、任务动作和状态，再优化颜色、字体、材质与动态。生产实现采用项目已存在的技术栈，而不是本技能指定框架。
-6. **真实验证**：使用 [quality-gate.md](references/quality-gate.md) 进行审美与功能验证，查看实际渲染、操作、边界与性能；明确未验证项，避免把静态检查当成实机通过。
+5. **实现与打磨**：复用现有组件或平台原生能力，必要时构建产品专用组件。先确立结构、尺寸、字体栈与字阶、任务动作和状态，再打磨颜色、材质与动态。生产实现采用项目已存在的技术栈，而不是本技能指定框架。
+6. **真实验证**：使用 [quality-gate.md](references/quality-gate.md) 进行审美与功能验证，查看实际渲染、字体命中与回退、操作、边界与性能；明确未验证项，避免把静态检查当成实机通过。
 
 设计方法不自动授权修改生产源码、引入依赖、推送、发布或修改真实数据。视觉设计与交付范围保持一致。
 
