@@ -13,9 +13,16 @@ SKIP_DIRS = {".git", "node_modules", "dist", "build", ".next", ".nuxt", "__pycac
 CJK_CHAR_RE = re.compile(r"[\u4e00-\u9fff]")
 FONT_FAMILY_RE = re.compile(r"font-family\s*:\s*([^;}{\n]+)", re.IGNORECASE)
 ITALIC_CSS_RE = re.compile(r"font-style\s*:\s*italic\b", re.IGNORECASE)
-NEG_TRACKING_RE = re.compile(r"letter-spacing\s*:\s*-\s*0?\.(?:0[2-9]|[1-9])\d*em\b", re.IGNORECASE)
+NEG_TRACKING_RE = re.compile(r"letter-spacing\s*:\s*-\s*(?!0+(?:\.0+)?\s*(?:em|rem|px)\b)(?:\d*\.\d+|\d+)\s*(?:em|rem|px)\b", re.IGNORECASE)
 TIGHT_LINE_HEIGHT_RE = re.compile(r"line-height\s*:\s*(?:1(?:\.0+)?|0?\.\d+)\s*(?:;|\}|$)", re.IGNORECASE)
 MICRO_FONT_CSS_RE = re.compile(r"font-size\s*:\s*(?:[1-9]|10|11)(?:\.\d+)?px\b", re.IGNORECASE)
+IGNORE_MARK = "typography-ok"
+
+# Non-blocking contemporary tell heuristics: hits require human review, never auto-fail on their own.
+TELL_EYEBROW_RE = re.compile(r"(?<![\w-])(?:eyebrow|kicker)(?![\w-])", re.IGNORECASE)
+TELL_WIDE_UPPERCASE_RE = re.compile(r"(?<![\w-])uppercase(?![\w-]).*(?<![\w-])tracking-(?:wider|widest)(?![\w-])")
+TELL_NUMBER_MARKER_RE = re.compile(r">\s*0[1-9]\s*<")
+TELL_FADE_UP_RE = re.compile(r"(?<![\w-])(?:fade-up|fade-in-up|animate-fade-up)(?![\w-])")
 
 # Anti-slop container pattern detectors (2nd-gen AI card clichés)
 CSS_LEFT_ACCENT_BAR_RE = re.compile(
@@ -42,7 +49,7 @@ GENERIC_ONLY = {"sans-serif", "serif", "monospace", "system-ui", "ui-sans-serif"
 
 TAILWIND_CJK_RULES = (
     (re.compile(r"(?<![\w-])italic(?![\w-])"), "CJK_FORBIDDEN_ITALIC", "error", "中文界面禁用 italic 伪斜体，请改用字重、颜色或衬线区分强调"),
-    (re.compile(r"(?<![\w-])tracking-tighter(?![\w-])"), "CJK_TIGHT_TRACKING", "error", "中文禁用 tracking-tighter，会导致汉字粘连"),
+    (re.compile(r"(?<![\w-])tracking-tight(?:er)?(?![\w-])|(?<![\w-])-tracking-tight(?:er)?(?![\w-])|tracking-\[\s*-"), "CJK_TIGHT_TRACKING", "error", "中文禁用 tracking-tight / tracking-tighter 或负值 arbitrary tracking，会导致汉字粘连"),
     (re.compile(r"(?<![\w-])leading-none(?![\w-])"), "CJK_TIGHT_LEADING", "error", "中文禁用 leading-none (1.0)，大标题行高至少 1.18"),
     (re.compile(r"(?<![\w-])text-\[(?:[1-9]|10|11)px\]"), "CJK_MICRO_FONT", "error", "中文可读字号不得低于 12px"),
 )
@@ -135,8 +142,32 @@ def _audit_slop_containers(content: str, filename: str) -> list[Finding]:
     return findings
 
 
+def _audit_tell_hints(content: str, filename: str) -> list[Finding]:
+    findings: list[Finding] = []
+    fade_hits: list[int] = []
+    for idx, line in enumerate(content.splitlines(), start=1):
+        if TELL_EYEBROW_RE.search(line) or TELL_WIDE_UPPERCASE_RE.search(line):
+            findings.append(Finding(
+                filename, idx, "TELL_EYEBROW_OR_WIDE_CAPS", "warning",
+                "静态提示：疑似无功能眉标/eyebrow 或全大写宽字距标签；默认删除，仅 brief 明确指定或确有分类/栏目语义时保留",
+            ))
+        if TELL_NUMBER_MARKER_RE.search(line):
+            findings.append(Finding(
+                filename, idx, "TELL_NUMBER_MARKER", "warning",
+                "静态提示：发现 01/02 式编号，请确认内容确为步骤、排名或时间序列，而非装饰性编号",
+            ))
+        fade_hits.extend([idx] * len(TELL_FADE_UP_RE.findall(line)))
+    if len(fade_hits) >= 3:
+        findings.append(Finding(
+            filename, fade_hits[0], "TELL_REPEATED_FADE_UP", "warning",
+            f"静态提示：发现 {len(fade_hits)} 处 fade-up 类入场；逐区块淡入上滑是常见模板默认，建议改为最多一个编排时刻或仅保留用户触发反馈",
+        ))
+    return findings
+
+
 def audit_source(content: str, filename: str, project_has_cjk: bool = False) -> list[Finding]:
     findings: list[Finding] = _audit_slop_containers(content, filename)
+    findings.extend(_audit_tell_hints(content, filename))
 
     file_has_cjk = bool(CJK_CHAR_RE.search(content))
     is_style = Path(filename).suffix.lower() in STYLE_EXTENSIONS
@@ -144,12 +175,14 @@ def audit_source(content: str, filename: str, project_has_cjk: bool = False) -> 
         return findings
 
     for idx, line in enumerate(content.splitlines(), start=1):
+        if IGNORE_MARK in line:
+            continue
         for match in FONT_FAMILY_RE.finditer(line):
             findings.extend(_check_font_stack(match.group(1), filename, idx))
         if ITALIC_CSS_RE.search(line):
             findings.append(Finding(filename, idx, "CJK_FORBIDDEN_ITALIC", "error", "中文界面禁用 font-style: italic 伪斜体"))
         if NEG_TRACKING_RE.search(line):
-            findings.append(Finding(filename, idx, "CJK_NEGATIVE_TRACKING", "error", "中文负字距过紧 (< -0.01em)，易造成汉字粘连"))
+            findings.append(Finding(filename, idx, "CJK_NEGATIVE_TRACKING", "error", "中文禁用负字距（含 -0.01em）；仅纯拉丁展示文字可例外并需实测"))
         if TIGHT_LINE_HEIGHT_RE.search(line):
             findings.append(Finding(filename, idx, "CJK_TIGHT_LEADING", "warning", "行高 <= 1.0 对中文过紧，大标题建议 1.18–1.35"))
         if MICRO_FONT_CSS_RE.search(line):

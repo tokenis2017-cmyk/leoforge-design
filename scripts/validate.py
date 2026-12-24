@@ -9,8 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL_NAME = "leoforge-design"
 BRAND = "brand-profile.md"
 REQUIRED = {
-    "visual-system.md", "product-patterns.md", "workflow.md",
-    "quality-gate.md", "influences.md", BRAND,
+    "visual-system.md", "typography.md", "product-patterns.md", "workflow.md",
+    "motion.md", "copy.md", "visuals.md", "quality-gate.md", "influences.md", BRAND,
 }
 VERSION = re.compile(r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?")
 HEX = re.compile(r"(?<![\w#])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{4}|[0-9a-fA-F]{3})\b")
@@ -22,6 +22,8 @@ def validate(root: Path, tag: str | None = None) -> list[str]:
     entry = root / "SKILL.md"
     if not entry.is_file():
         return ["SKILL.md is missing"]
+    if not (root / "LICENSE").is_file():
+        errors.append("LICENSE is missing")
     text = entry.read_text(encoding="utf-8-sig")
     fields = re.match(r"\A---\r?\n(.*?)\r?\n---\r?\n", text, re.S)
     if not fields:
@@ -48,6 +50,15 @@ def validate(root: Path, tag: str | None = None) -> list[str]:
     for p in docs:
         if f"references/{p.name}" not in text:
             errors.append(f"Unrouted reference: {p.name}")
+    readme = root / "README.md"
+    if readme.is_file():
+        body = readme.read_text(encoding="utf-8-sig")
+        for raw in LINK.findall(body):
+            if raw.startswith(("https://", "http://", "mailto:", "#")):
+                continue
+            target = (readme.parent / raw.split("#", 1)[0]).resolve()
+            if not target.is_relative_to(root) or not target.is_file():
+                errors.append(f"Invalid relative link in README.md: {raw}")
     for p in [entry, *docs]:
         body = p.read_text(encoding="utf-8-sig")
         if p.name != BRAND and HEX.search(body):

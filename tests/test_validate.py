@@ -13,8 +13,8 @@ class ValidationTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        shutil.copy2(ROOT / "SKILL.md", self.root / "SKILL.md")
-        shutil.copy2(ROOT / "CHANGELOG.md", self.root / "CHANGELOG.md")
+        for name in ("SKILL.md", "CHANGELOG.md", "LICENSE", "README.md", "CONTRIBUTING.md"):
+            shutil.copy2(ROOT / name, self.root / name)
         shutil.copytree(ROOT / "references", self.root / "references")
 
     def append(self, relative: str, text: str):
@@ -50,6 +50,20 @@ class ValidationTests(unittest.TestCase):
 
     def test_invalid_version_tag_is_rejected(self):
         self.assertTrue(any("does not match" in e for e in validate(self.root, "v99.0.0")))
+
+    def test_missing_license_is_rejected(self):
+        (self.root / "LICENSE").unlink()
+        self.assertTrue(any("LICENSE is missing" in e for e in validate(self.root)))
+
+    def test_typography_requires_direct_entrypoint_route(self):
+        entry = self.root / "SKILL.md"
+        text = entry.read_text(encoding="utf-8")
+        entry.write_text(text.replace("references/typography.md", "references/visual-system.md"), encoding="utf-8")
+        self.assertTrue(any("Unrouted reference: typography.md" in e for e in validate(self.root)))
+
+    def test_broken_readme_link_is_rejected(self):
+        self.append("README.md", "[missing](missing-doc.md)")
+        self.assertTrue(any("Invalid relative link in README.md" in e for e in validate(self.root)))
 
 
 if __name__ == "__main__":

@@ -153,7 +153,13 @@ def _line_of(offsets: list[int], index: int) -> int:
 
 
 def _mask(text: str, pattern: re.Pattern[str], flags: int = 0) -> str:
-    return re.sub(pattern, lambda match: "\x00" * len(match.group(0)), text, flags=flags)
+    if isinstance(pattern, str):
+        compiled = re.compile(pattern, flags)
+    elif flags:
+        compiled = re.compile(pattern.pattern, pattern.flags | flags)
+    else:
+        compiled = pattern
+    return compiled.sub(lambda match: "\x00" * len(match.group(0)), text)
 
 
 def prose_mask(text: str) -> str:
@@ -288,12 +294,15 @@ def check_text(text: str, path: str = "<input>", cjk: bool | None = None,
     def check_tracking(index: int, em_value: float, source: str) -> None:
         if em_value < 0:
             size = _size_at(sizes, blocks, index)
-            if size is not None and size >= 32 and em_value >= -0.02:
+            if cjk:
+                add(index, ERROR, "letter-spacing-negative",
+                    f"{source} 负字距 {em_value:g}em，中文 UI 与正文禁止负字距；仅经确认不含中文的纯拉丁展示块可用行内 typography-ok 局部豁免并实测")
+            elif size is not None and size >= 32 and em_value >= -0.02:
                 add(index, INFO, "letter-spacing-negative",
-                    f"{source} 字距 {em_value:g}em 用于 {size:.0f}px 展示标题，需实测无笔画粘连")
+                    f"{source} 字距 {em_value:g}em 用于 {size:.0f}px 纯拉丁展示标题，属允许的展示例外，需实测光学间距")
             else:
-                add(index, ERROR if cjk else WARN, "letter-spacing-negative",
-                    f"{source} 负字距 {em_value:g}em，中文 UI 文本与正文禁止负字距")
+                add(index, WARN, "letter-spacing-negative",
+                    f"{source} 负字距 {em_value:g}em 不在纯拉丁展示标题（>=32px 且 >=-0.02em）的保守提示范围内，请实测")
         elif em_value >= 0.15 and cjk:
             add(index, WARN, "letter-spacing-wide",
                 f"{source} 字距 {em_value:g}em 是拉丁手法，中文短标签最多 0.12em")
