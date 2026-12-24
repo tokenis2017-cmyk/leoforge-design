@@ -1,4 +1,4 @@
-"""Optional zero-dependency static CJK typography audit for generated UI files."""
+"""Optional zero-dependency static CJK typography & AI-slop container audit for UI outputs."""
 from __future__ import annotations
 
 import argparse
@@ -16,6 +16,20 @@ ITALIC_CSS_RE = re.compile(r"font-style\s*:\s*italic\b", re.IGNORECASE)
 NEG_TRACKING_RE = re.compile(r"letter-spacing\s*:\s*-\s*0?\.(?:0[2-9]|[1-9])\d*em\b", re.IGNORECASE)
 TIGHT_LINE_HEIGHT_RE = re.compile(r"line-height\s*:\s*(?:1(?:\.0+)?|0?\.\d+)\s*(?:;|\}|$)", re.IGNORECASE)
 MICRO_FONT_CSS_RE = re.compile(r"font-size\s*:\s*(?:[1-9]|10|11)(?:\.\d+)?px\b", re.IGNORECASE)
+
+# Anti-slop container pattern detectors (2nd-gen AI card clichés)
+CSS_LEFT_ACCENT_BAR_RE = re.compile(
+    r"border-left\s*:\s*(?:[3-9]|1\d)px\s+solid\b|border-left-width\s*:\s*(?:[3-9]|1\d)px\b",
+    re.IGNORECASE,
+)
+CSS_BORDER_RADIUS_RE = re.compile(r"border-radius\s*:\s*(?!0(?:px|rem|em|%)?\b)", re.IGNORECASE)
+CSS_DASHED_BORDER_RE = re.compile(r"border(?:-[a-z]+)?\s*:\s*[^;\n]*\bdashed\b|border-style\s*:\s*dashed\b", re.IGNORECASE)
+TW_LEFT_ACCENT_ROUNDED_RE = re.compile(
+    r"(?=.*(?<![\w-])border-l-(?:[3-9]|\[\d+px\])(?![\w-]))(?=.*(?<![\w-])rounded(?:-(?:sm|md|lg|xl|2xl|3xl|\[[^\]]+\]))?(?![\w-]))"
+)
+TW_DASHED_ROUNDED_RE = re.compile(
+    r"(?=.*(?<![\w-])border-dashed(?![\w-]))(?=.*(?<![\w-])rounded(?:-(?:sm|md|lg|xl|2xl|3xl|\[[^\]]+\]))?(?![\w-]))"
+)
 
 CJK_FONT_TOKENS = (
     "pingfang sc", "hiragino sans gb", "microsoft yahei", "noto sans sc",
@@ -81,13 +95,54 @@ def _check_font_stack(stack_raw: str, filename: str, line_no: int) -> list[Findi
     return findings
 
 
+def _audit_slop_containers(content: str, filename: str) -> list[Finding]:
+    findings: list[Finding] = []
+    lines = content.splitlines()
+    for idx, line in enumerate(lines, start=1):
+        if TW_LEFT_ACCENT_ROUNDED_RE.search(line):
+            findings.append(
+                Finding(
+                    filename, idx, "SLOP_ROUNDED_ACCENT_BAR", "warning",
+                    "检测到圆角容器配左侧粗彩条 (border-l + rounded)，易产生 AI 样板卡片感，请改用留白/字阶或无框排版",
+                )
+            )
+        if TW_DASHED_ROUNDED_RE.search(line):
+            findings.append(
+                Finding(
+                    filename, idx, "SLOP_DASHED_NESTED_BOX", "warning",
+                    "检测到圆角虚线框 (border-dashed + rounded)，请确认是否为文件拖拽上传区，避免在卡片内做边框套娃",
+                )
+            )
+
+    # Inspect CSS rule blocks for border-left >= 3px combined with border-radius, or dashed callout boxes
+    for block_match in re.finditer(r"\{[^{}]*\}", content, re.S):
+        block = block_match.group(0)
+        start_line = content.count("\n", 0, block_match.start()) + 1
+        if CSS_LEFT_ACCENT_BAR_RE.search(block) and CSS_BORDER_RADIUS_RE.search(block):
+            findings.append(
+                Finding(
+                    filename, start_line, "SLOP_ROUNDED_ACCENT_BAR", "warning",
+                    "CSS 规则同时出现左侧粗边框 (border-left >= 3px) 与圆角，属典型 AI 样板卡片套路，建议移除彩条或改用无框结构",
+                )
+            )
+        if CSS_DASHED_BORDER_RE.search(block) and CSS_BORDER_RADIUS_RE.search(block):
+            findings.append(
+                Finding(
+                    filename, start_line, "SLOP_DASHED_NESTED_BOX", "warning",
+                    "CSS 规则出现圆角虚线框，除非用于拖拽上传/明确占位，否则请避免卡片内嵌套虚线提示框",
+                )
+            )
+    return findings
+
+
 def audit_source(content: str, filename: str, project_has_cjk: bool = False) -> list[Finding]:
+    findings: list[Finding] = _audit_slop_containers(content, filename)
+
     file_has_cjk = bool(CJK_CHAR_RE.search(content))
     is_style = Path(filename).suffix.lower() in STYLE_EXTENSIONS
     if not file_has_cjk and not (project_has_cjk and is_style):
-        return []
+        return findings
 
-    findings: list[Finding] = []
     for idx, line in enumerate(content.splitlines(), start=1):
         for match in FONT_FAMILY_RE.finditer(line):
             findings.extend(_check_font_stack(match.group(1), filename, idx))
@@ -130,7 +185,7 @@ def audit_path(target: Path, force_cjk: bool = False) -> list[Finding]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Static CJK typography audit for UI outputs.")
+    parser = argparse.ArgumentParser(description="Static CJK typography & AI-slop container audit for UI outputs.")
     parser.add_argument("target", type=Path, help="File or directory of generated UI code")
     parser.add_argument("--force-cjk", action="store_true", help="Apply CJK rules even if no Chinese text is detected")
     args = parser.parse_args()
@@ -146,7 +201,7 @@ def main() -> int:
         print(f"FAIL: {len(errors)} error(s), {len(findings) - len(errors)} warning(s)")
         return 1
     print(f"PASS: 0 errors, {len(findings)} warning(s)")
-    print("Static typography audit does not replace real rendered font inspection.")
+    print("Static audit does not replace real rendered font & visual inspection.")
     return 0
 
 
