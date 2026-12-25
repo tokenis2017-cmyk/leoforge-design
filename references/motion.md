@@ -150,6 +150,7 @@
 - **离屏与隐藏页暂停**：所有持续运行或循环动画（加载骨架、轮播、确有业务依据的氛围/实时状态层）必须在元素离开视口（`IntersectionObserver`）或页面不可见（`document.visibilityState === 'hidden'`）时暂停，并在组件卸载时彻底销毁定时器、动画实例与监听器。
 - **轮播与常驻动效开关**：自动轮播必须提供上一项/下一项与暂停按钮，在获得键盘焦点、鼠标悬停或 `prefers-reduced-motion: reduce` 时立即停止；经 brief 批准的持续氛围装饰提供可见的开关并限制在极少合成层内，若运动幅度过小、周期过长以致肉眼看起来像静止卡死，直接改为静态设计。
 - **状态正确性不依赖动画结束事件**：快速重复切换或中断时立即取消/替换前序过渡并直接写入最终业务状态，绝不把关键状态更新挂在 `transitionend` / `animationend` 回调上。
+- **高频原子组件微物理**：Switch 按压轴向拉伸、Tooltip 组内冷启动/热切换预热、Toast 景深堆叠展开、Popover 来源锚定与退场快于入场等组件级精雕细则见 [micro-craft.md](micro-craft.md) 第 4 节，全部同样受 `prefers-reduced-motion: reduce` 约束。
 
 ## 16. 验收清单
 

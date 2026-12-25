@@ -4,7 +4,7 @@
 
 LeoForge Design 是独立的 Agent Skill，用于产品界面设计、优化、评审及实现。它从当前产品的用户、任务、内容、平台与品牌推导视觉语言，而不是套用某个流行的配色、布局或技术框架。
 
-当前状态：v2.2.0。融合了产品优先、表面分级、注意力预算、设计写作、手势与弹簧物理、图表与 Web 地图、WCAG 2.2/表单/IME 韧性、Playwright 先预览再实施闭环、真实渲染验收与中文/CJK 排印方法；仍是独立方法，不是 Apple、Anthropic、Unslop、Impeccable 或 UI/UX Pro Max 的官方规范。
+当前状态：v2.3.0。融合了产品优先、表面分级、注意力预算、设计写作、手势与弹簧物理、组件微观工艺与四大材质语法轴、图表与 Web 地图、WCAG 2.2/表单/IME 韧性、Playwright 先预览再实施闭环、真实渲染验收与中文/CJK 排印方法；仍是独立方法，不是 Apple、Anthropic、Unslop、Impeccable、UI/UX Pro Max 或任何硬件/软件厂商的官方规范。
 
 ## 核心
 
@@ -55,7 +55,8 @@ references/
   product-patterns.md          表面模式与“世界可占用层”权限
   workflow.md                  范围分流、计划复审门、表单/IME 韧性与交付契约
   preview-workflow.md          先预览再实施五步闭环与 Playwright 实机协议
-  quality-gate.md              反默认清单、WCAG 2.2/双主题实机验收与评审 rubric
+  micro-craft.md               精工简约、组件微观工艺与四大材质语法坐标系
+  quality-gate.md              反默认清单、WCAG 2.2/双主题与 200% 微距实机验收
   brand-profile.md             可选暖纸主题示范（显式选择才加载，非默认品牌）
   influences.md                来源台账、许可与冲突取舍
 scripts/

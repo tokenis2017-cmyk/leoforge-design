@@ -13,6 +13,7 @@ LeoForge Design 是独立的设计决策方法，不是任何厂商官方设计�
 | Claude 产品界面呈现 | 无可公开引用的 Claude 产品品牌规范 | 不适用 | 内容优先、阅读节奏、自然交互氛围作为产品观察线索 | 不虚构“Claude 官方品牌规范”；不把暖纸、铜色或衬线当作产品默认；谱系判断以官方 `frontend-design` skill 文本对照为准 |
 | [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)（社区设计智能检索与规范技能） | 核对本地快照：`SKILL.md` 245 行、SHA-256 前缀 `DA9076AF`；`data/catalog-summary.json` `verifiedAt: 2026-12-21` | MIT（上游仓库声明） | [workflow.md](workflow.md) 与 [quality-gate.md](quality-gate.md) 的 WCAG 2.2 AA/AAA 分层边界（焦点不被遮挡、拖拽单指针替代、平台分流目标尺寸、可访问认证不阻粘贴）、高韧性表单与弹窗焦点闭环、CJK/IME 合成态安全、紧凑控件与长 token 防爆、Master+Page 非破坏持久化；[data-viz.md](data-viz.md) 的图表选型/量级降级/无障碍回退与 Web 地图归属/归一化/感知色带/防 XSS；[visual-system.md](visual-system.md) 的图标语境语义三分法与 W3C DTCG Token 契约；[motion.md](motion.md) 的离屏/隐藏页暂停与轮播/常驻开关；[preview-workflow.md](preview-workflow.md) 的三轴调性冲突护栏与零依赖 HTML 预览沙箱思路 | 不采用按行业查表生成默认色板与风格套路；不搬入其 1,355 条技术栈/样式 CSV 数据库；不采用其默认 `preview.html` 的模板化结构（实机测试发现其 `code` 缺等宽栈回退宋体、缺少暗色媒体查询且带全大写眉标与全员圆角卡）；不采用其 `--lang zh-Hans` 仅列单一字体且缺少西文前置与跨平台 CJK 回退的字体栈；不绑定 GSAP 滚动逐块揭示 |
 | [App Design by takasurazeem](https://github.com/takasurazeem/app-design-skill) | 仓库公开版本（本次未单独核对 commit） | 以原仓库声明为准；仅作原则参考 | 结构与体验优先，设计系统、关键状态、交互原型和实现契约按规模采用 | 不复制其固定视觉样式、代码或安装流程 |
+| 主流公开视觉语言语法观察（Apple HIG、Google Material 3、Microsoft Fluent 2、Linear/Vercel、Stripe、Notion、Swiss/Braun、Teenage Engineering） | 公开设计系统文档与交互形态的独立同题实机研究（2026-12-25） | 不适用（非官方套件；不复制任何商标、专有图标、字体文件或品牌色板） | [micro-craft.md](micro-craft.md) 中抽离的通用组件微物理（同心圆角、光学内边距、0px 锁宽 Loading、暗色三阶明度与顶光、Switch 按压拉伸、Tooltip 组预热、Toast 景深堆叠、Popover 来源锚定）及四大无品牌绑定的材质语法坐标系 | 不复刻任何厂商商标或专有视觉皮肤；不把单一厂商语法设为默认外观；材质语法仅作物理机制参考，由具体产品任务与 brief 推导 |
 | Linear 产品界面的高密度组织（观察参考） | 产品公开表现，非规范仓库 | 不适用（不复制私有资产） | 高密度信息组织、键盘优先与稳定空间记忆作为按任务借鉴的交互思路 | 不要求复刻 Linear 外观，不把高密度强加给阅读、说服或儿童产品 |
 
 ## 源间冲突与本技能的显式取舍
@@ -26,6 +27,7 @@ LeoForge Design 是独立的设计决策方法，不是任何厂商官方设计�
 5. **大标题字重**：Unslop 对 CJK 多建议 `600–700`，而说服型展示标题有时需要 `700–900`。**以 [typography.md](typography.md) 为唯一数值源**：常规标题 `600–700`，仅 `>=32px` 且字体真实提供对应字重、实测不糊团时用 `700–900`。
 6. **行业查表色板与预览页 vs 产品推导**：UI/UX Pro Max 擅长基于行业 CSV 快速检索色板、样式与技术栈提示，并输出通用色卡 `preview.html`。**本技能坚持产品推导与真实首屏优先**：不以行业查表替代五句 Direction 与反事实自测；预览沙箱必须渲染本产品真实首屏、遵守 [typography.md](typography.md) 字体栈与亮暗独立对比，仅在环境同时装有 UI/UX Pro Max 时将其作为可选只读索引（如技术栈陷阱与 RTL 兼容等级参考）。
 7. **目标尺寸与 WCAG 2.2 分层**：原生 App 指南（Apple HIG `44pt`、Material `48dp`）常被混用到 Web 端。**本技能采用 UI/UX Pro Max 核对后的平台分流与 AA/AAA 边界**：Web 指针目标按 WCAG 2.2 AA `24×24 CSS px`（含合规例外），移动端触控按 `44pt / 48dp` 与 `8px/8dp` 间距，不把 AAA 增强条款（如焦点完整不被遮挡）误写成 AA 硬阻断。
+8. **精工简约 vs 单一极简风格**：追求“简约并不简单”容易滑向把所有产品做成同一种冷灰极简 SaaS。**本技能把 L3 拆成两层**：底层通用微工艺物理（同心圆角、光学对齐、0px 锁宽 Loading、亮暗独立层级、浏览器表面接管）跨风格生效；表层材质语法拆为四大无品牌绑定的物理坐标系，仍服从 brief 主权与表面模式权限。
 
 ## 许可与归因说明
 

@@ -52,12 +52,13 @@
      - 布局溢出：`document.documentElement.scrollWidth <= window.innerWidth`；
      - WCAG 2.2 交互与可访问基线：Web 指针目标 `>=24×24 CSS px`（移动端窄屏核对触控目标 `>=44px`）、无空白可访问名按钮、表单输入框均有关联 `label`、非装饰图均有 `alt`、`scroll-padding-top` 与可见 `:focus-visible`；
      - 关键元素实测计算色对比度（正文/按钮 `>=4.5:1`，大文本/关键边界 `>=3:1`）；
+     - **L3 组件微工艺诊断（非阻断提示，配合 [micro-craft.md](micro-craft.md)）**：嵌套圆角同心误差（`R_in` vs `R_out - padding`）、区块标题呼吸比（`margin-top > margin-bottom`）、按钮 Loading / 状态切换零位移（`0px`）、浏览器默认表面接管（`::selection` / 链接 `text-underline-offset` / 表格 `tabular-nums`）；
      - 控制台错误与警告：`browser_console_messages(level="warning")` 目标 `0 errors`。
-4. **多视口与多媒体仿真矩阵截图**：
-   - **桌面主屏**（如 `1440×900`）：亮色 + 暗色（`browser_emulate_media(colorScheme="dark")`），分别跑探针验证暗色对比不掉线；
+4. **多视口、多媒体与 200% 微距仿真矩阵截图**：
+   - **桌面主屏**（如 `1440×900`）：亮色 + 暗色（`browser_emulate_media(colorScheme="dark")`），分别跑探针验证暗色对比与表面明度阶梯不掉线；
    - **移动窄屏**（如 `375×812`）：核对无横向滚动、关键操作首屏可达、触控目标足够；
    - **辅助偏好仿真**：`browser_emulate_media(reducedMotion="reduce", contrast="more")` 验证动效降级与高对比边界；
-   - **关键交互验证**：实际点击标签/主操作、触发表单校验错误、按 Tab 检查焦点顺序与不被固定栏遮挡。
+   - **关键交互与 175%–200% 组件微距特写**：实际点击主按钮 Loading、切换分段器、触发表单校验错误、悬停/聚焦 Tooltip 与 Toast 栈、按 `Esc` 核对弹窗还焦；并用 `browser_take_screenshot(target=..., scale="device")` 对核心组件区做高清微距特写，检查同心圆角、光学内边距、暗色顶光细线与中文锐度。
 5. **Agent 先看图自修再交付**：读取截出的真实 PNG，对照 [quality-gate.md](quality-gate.md) 的注意力预算、反默认清单与中文排版观感；把探针或肉眼发现的问题在沙箱内直接改完并复拍，**不要把未自审的半成品截图直接抛给用户**。
 
 ### 步骤 4 · 用户预览确认与契约锁定（Approval & Lock）

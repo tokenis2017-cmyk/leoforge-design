@@ -83,12 +83,57 @@ PLAYWRIGHT_PROBE_JS = r"""() => {
   const unlabeledInputs = [];
   const missingAlt = [];
   const contrastWarnings = [];
+  const concentricIssues = [];
+  const headingProximityIssues = [];
+  const tablesMissingTabularNums = [];
+  const linksWithDefaultUnderline = [];
 
   for (const el of document.querySelectorAll('body *')) {
     const s = getComputedStyle(el);
     if (s.display === 'none' || s.visibility === 'hidden' || el.closest('[hidden]')) continue;
     const rect = el.getBoundingClientRect();
     if (rect.width === 0 && rect.height === 0) continue;
+
+    // L3 Micro-Craft: Concentric radius check on padded rounded containers with rounded direct children
+    const outerR = parsePx(s.borderTopLeftRadius);
+    const padL = parsePx(s.paddingLeft);
+    if (outerR >= 4 && outerR < 400 && padL >= 2 && padL <= 16) {
+      const expectedInner = Math.max(0, outerR - padL);
+      for (const child of el.children) {
+        const cs = getComputedStyle(child);
+        if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+        const cr = child.getBoundingClientRect();
+        if (cr.width <= 24 || cr.height <= 24) continue;
+        const innerR = parsePx(cs.borderTopLeftRadius);
+        if (innerR > 0 && innerR < 400 && innerR > expectedInner + 1.5) {
+          concentricIssues.push({
+            parent: el.tagName + (el.className ? '.' + String(el.className).trim().split(/\s+/)[0] : ''),
+            outerR: +outerR.toFixed(1),
+            pad: +padL.toFixed(1),
+            innerR: +innerR.toFixed(1),
+            expectedInnerR: +expectedInner.toFixed(1),
+          });
+          break;
+        }
+      }
+    }
+
+    // L3 Micro-Craft: Heading proximity (non-first headings should have more air above than below)
+    if (el.matches('h2, h3') && el.previousElementSibling) {
+      const mt = parsePx(s.marginTop);
+      const mb = parsePx(s.marginBottom);
+      if (mb > 0 && mt < mb) {
+        headingProximityIssues.push({ tag: el.tagName, text: (el.innerText || '').slice(0, 24), marginTop: mt, marginBottom: mb });
+      }
+    }
+
+    // L3 Micro-Craft: Table tabular-nums & prose link underline-offset
+    if (el.tagName === 'TABLE' && !s.fontVariantNumeric.includes('tabular-nums')) {
+      tablesMissingTabularNums.push(el.id || 'table');
+    }
+    if (el.matches('p a') && s.textDecorationLine.includes('underline') && s.textUnderlineOffset === 'auto') {
+      linksWithDefaultUnderline.push((el.innerText || '').slice(0, 24));
+    }
 
     const directText = Array.from(el.childNodes)
       .filter((n) => n.nodeType === 3)
@@ -192,10 +237,21 @@ PLAYWRIGHT_PROBE_JS = r"""() => {
     unlabeledInputs,
     missingAlt,
     contrastWarnings,
+    microCraft: {
+      concentricIssues,
+      headingProximityIssues,
+      tablesMissingTabularNums,
+      linksWithDefaultUnderline,
+    },
     summary: {
       ok: errorCount === 0,
       errorCount,
       warningCount: cjkIssues.length - cjkErrors.length + smallTouchTargets.length,
+      microCraftAdvisoryCount:
+        concentricIssues.length +
+        headingProximityIssues.length +
+        tablesMissingTabularNums.length +
+        linksWithDefaultUnderline.length,
     },
   };
 }"""
@@ -462,7 +518,16 @@ def render_preview_html(title: str, doc: dict[str, Any], lang: str = "zh-CN", mo
       line-height: 1.6;
       color: var(--color-text-primary);
       background: var(--color-canvas);
+      caret-color: var(--color-accent);
       -webkit-text-size-adjust: 100%;
+    }}
+    ::selection {{
+      background: color-mix(in srgb, var(--color-accent) 22%, transparent);
+    }}
+    p a {{
+      color: var(--color-text-primary);
+      text-underline-offset: 0.22em;
+      text-decoration-color: color-mix(in srgb, var(--color-text-primary) 35%, transparent);
     }}
     .skip-link {{
       position: absolute;
@@ -509,9 +574,24 @@ def render_preview_html(title: str, doc: dict[str, Any], lang: str = "zh-CN", mo
     .tablist {{
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 9px;
+      background: var(--color-surface-subtle);
+      border: 1px solid var(--color-border);
     }}
-    .tab-btn, .btn {{
+    .tab-btn {{
+      font: inherit;
+      font-weight: 600;
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--color-text-secondary);
+      cursor: pointer;
+    }}
+    .btn {{
       font: inherit;
       font-weight: 600;
       min-height: 36px;
@@ -521,7 +601,25 @@ def render_preview_html(title: str, doc: dict[str, Any], lang: str = "zh-CN", mo
       background: var(--color-surface);
       color: var(--color-text-primary);
       cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      transition: transform 120ms ease, border-color 140ms ease;
     }}
+    .btn:active {{ transform: scale(0.985); }}
+    .btn-label {{ grid-area: 1 / 1; transition: opacity 120ms ease; }}
+    .btn-spinner {{
+      grid-area: 1 / 1;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      opacity: 0;
+      pointer-events: none;
+    }}
+    .btn[data-loading="true"] .btn-label {{ opacity: 0; }}
+    .btn[data-loading="true"] .btn-spinner {{ opacity: 1; animation: lf-spin 650ms linear infinite; }}
+    @keyframes lf-spin {{ to {{ transform: rotate(360deg); }} }}
     .tab-btn[aria-selected="true"], .btn-primary {{
       background: var(--color-accent);
       border-color: var(--color-accent);
@@ -667,7 +765,7 @@ def render_preview_html(title: str, doc: dict[str, Any], lang: str = "zh-CN", mo
       <h2>首屏原型工作区（请替换为本产品真实布局与真实文案）</h2>
       <p>此区域用于按 Plan Gate 渲染产品真实首屏、单一注意力焦点与核心交互，不直接把通用色卡页作为设计交付物。</p>
       <div class="actions">
-        <button class="btn btn-primary" type="button">执行主要业务动作</button>
+        <button id="demo-primary-btn" class="btn btn-primary" type="button" data-loading="false"><span class="btn-label">执行主要业务动作</span><span class="btn-spinner" aria-hidden="true"></span></button>
         <button class="btn" type="button">次要操作</button>
         <button class="btn btn-danger" type="button">不可逆危险操作示例</button>
       </div>
@@ -730,6 +828,13 @@ def render_preview_html(title: str, doc: dict[str, Any], lang: str = "zh-CN", mo
         }});
       }});
     }});
+
+    const demoPrimaryBtn = document.getElementById('demo-primary-btn');
+    if (demoPrimaryBtn) {{
+      demoPrimaryBtn.addEventListener('click', () => {{
+        demoPrimaryBtn.dataset.loading = String(demoPrimaryBtn.dataset.loading !== 'true');
+      }});
+    }}
 
     const input = document.getElementById('sample-input');
     const err = document.getElementById('sample-err');

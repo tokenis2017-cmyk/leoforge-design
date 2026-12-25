@@ -68,6 +68,10 @@ class PreviewKitTests(unittest.TestCase):
             self.assertIn("@media (prefers-color-scheme: dark)", preview_html)
             self.assertIn("@media (prefers-reduced-motion: reduce)", preview_html)
             self.assertIn("isComposing", preview_html)
+            self.assertIn("caret-color", preview_html)
+            self.assertIn("::selection", preview_html)
+            self.assertIn("text-underline-offset", preview_html)
+            self.assertIn('data-loading="false"', preview_html)
 
             # Generated preview must pass both typography static checkers with zero errors and zero slop hints
             check_findings = check_text(preview_html, "preview.html")
@@ -100,7 +104,11 @@ class PreviewKitTests(unittest.TestCase):
             code = preview_main(["probe"])
         self.assertEqual(code, 0)
         js = buf.getvalue()
-        for token in ("cjkIssues", "smallWebTargets", "horizontalOverflow", "prefersDark", "contrastWarnings"):
+        for token in (
+            "cjkIssues", "smallWebTargets", "horizontalOverflow", "prefersDark",
+            "contrastWarnings", "concentricIssues", "headingProximityIssues",
+            "microCraftAdvisoryCount",
+        ):
             self.assertIn(token, js)
 
         compact_buf = io.StringIO()

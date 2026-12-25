@@ -11,7 +11,7 @@ BRAND = "brand-profile.md"
 REQUIRED = {
     "visual-system.md", "typography.md", "product-patterns.md", "workflow.md",
     "motion.md", "copy.md", "visuals.md", "data-viz.md", "preview-workflow.md",
-    "quality-gate.md", "influences.md", BRAND,
+    "micro-craft.md", "quality-gate.md", "influences.md", BRAND,
 }
 VERSION = re.compile(r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?")
 HEX = re.compile(r"(?<![\w#])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{4}|[0-9a-fA-F]{3})\b")

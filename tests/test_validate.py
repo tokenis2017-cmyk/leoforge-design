@@ -61,8 +61,8 @@ class ValidationTests(unittest.TestCase):
         entry.write_text(text.replace("references/typography.md", "references/visual-system.md"), encoding="utf-8")
         self.assertTrue(any("Unrouted reference: typography.md" in e for e in validate(self.root)))
 
-    def test_new_v220_references_are_required_and_routed(self):
-        for ref_name in ("data-viz.md", "preview-workflow.md"):
+    def test_new_v230_references_are_required_and_routed(self):
+        for ref_name in ("data-viz.md", "preview-workflow.md", "micro-craft.md"):
             copy_dir = Path(tempfile.mkdtemp())
             self.addCleanup(shutil.rmtree, copy_dir)
             for name in ("SKILL.md", "CHANGELOG.md", "LICENSE", "README.md", "CONTRIBUTING.md"):

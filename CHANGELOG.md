@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.0 — 2026-12-25
+
+- 新增 [references/micro-craft.md](references/micro-craft.md)：建立 L3 精工简约与组件微观工艺体系（“100% 平静、200% 精工”），覆盖同心圆角定律（`R_in = max(0, R_out - padding)`）、光学内边距与缩放无关共享滑块定位、标题呼吸比、OKLCH 有色中性灰与暗色三阶明度+顶光折射、七类原子组件微状态与四大经 Playwright 实证的高阶微交互（Switch 按压轴向拉伸、Tooltip 组内预热机制、Toast 景深堆叠与展开、Popover 来源锚定与退出快于入场），以及无品牌绑定的四大前沿材质语法坐标系（光学透射 / 色调纸面 / 精密数字光影 / 建筑与硬件触觉）。
+- 更新 [SKILL.md](SKILL.md) 至 `2.3.0`，显式直连路由 `micro-craft.md` 并新增“精工微细节”按意图直达入口；同步更新 [references/motion.md](references/motion.md)、[references/preview-workflow.md](references/preview-workflow.md)、[references/quality-gate.md](references/quality-gate.md) 与 [references/influences.md](references/influences.md)，纳入 175%–200% 组件微距实拍自审与无品牌绑定的材质语法取舍。
+- 扩展可选辅助脚本 `scripts/preview_kit.py`：在 Playwright DOM 探针中增加 `microCraft` 非阻断诊断（自动检测嵌套同心圆角误差、区块标题呼吸比、链接下划线偏移与表格 `tabular-nums`）；脚手架生成页同步补齐 `::selection`、`caret-color`、柔和下划线偏移、同心圆角与 0px Grid 锁宽 Loading 按钮标本；更新 `scripts/validate.py`、`README.md` 及回归测试。
+
 ## 2.2.0 — 2026-12-25
 
 - 新增 [references/preview-workflow.md](references/preview-workflow.md)：建立“先预览再实施（Preview-Before-Implementation）”五步闭环与 Playwright MCP 实机预检协议（含短生命周期 `127.0.0.1` 回环托管以规避 `file://` 拦截、路径隔离与清理、0 Console Error 门禁、标准化 DOM/CJK/WCAG 2.2 探针、多视口与亮/暗/高对比/减少运动仿真矩阵、优雅降级及与外部检索技能的主从协同边界）。
