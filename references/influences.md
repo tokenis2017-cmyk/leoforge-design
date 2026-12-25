@@ -15,6 +15,11 @@ LeoForge Design 是独立的设计决策方法，不是任何厂商官方设计�
 | [App Design by takasurazeem](https://github.com/takasurazeem/app-design-skill) | 仓库公开版本（本次未单独核对 commit） | 以原仓库声明为准；仅作原则参考 | 结构与体验优先，设计系统、关键状态、交互原型和实现契约按规模采用 | 不复制其固定视觉样式、代码或安装流程 |
 | 主流公开视觉语言语法观察（Apple HIG、Google Material 3、Microsoft Fluent 2、Linear/Vercel、Stripe、Notion、Swiss/Braun、Teenage Engineering） | 公开设计系统文档与交互形态的独立同题实机研究（2026-12-25） | 不适用（非官方套件；不复制任何商标、专有图标、字体文件或品牌色板） | [micro-craft.md](micro-craft.md) 中抽离的通用组件微物理（同心圆角、光学内边距、0px 锁宽 Loading、暗色三阶明度与顶光、Switch 按压拉伸、Tooltip 组预热、Toast 景深堆叠、Popover 来源锚定）及四大无品牌绑定的材质语法坐标系 | 不复刻任何厂商商标或专有视觉皮肤；不把单一厂商语法设为默认外观；材质语法仅作物理机制参考，由具体产品任务与 brief 推导 |
 | Linear 产品界面的高密度组织（观察参考） | 产品公开表现，非规范仓库 | 不适用（不复制私有资产） | 高密度信息组织、键盘优先与稳定空间记忆作为按任务借鉴的交互思路 | 不要求复刻 Linear 外观，不把高密度强加给阅读、说服或儿童产品 |
+| [interior by @ddoemonn](https://github.com/ddoemonn/interior) | commit [`a353ed1cf512c928e5c6fa724b3a0d42e5c332b0`](https://github.com/ddoemonn/interior/tree/a353ed1cf512c928e5c6fa724b3a0d42e5c332b0)（2026-12-24） | MIT | [micro-craft.md](micro-craft.md) 第 4 节的“点击后半秒”微物理：长按蓄力防误触（漂移取消、失焦中断、吞后续点击与键盘等价）、多态标签原地锁宽换态与播报去抖、步进器边界墙与失焦清定时器、Switch 拖拽/速度甩动、实时数据闪回（Value Flash）、骨架屏与任务步骤无跳动交接 | 不绑定 React、`motion`、Tailwind、shadcn registry 或外部 MCP 服务；不复制其组件源码或样式类 |
+| [NumberFlow by @barvian](https://github.com/barvian/number-flow) | commit [`c5906cf35c86583e756a6b91e043291c10b416e0`](https://github.com/barvian/number-flow/tree/c5906cf35c86583e756a6b91e043291c10b416e0)（2026-09-20） | MIT | [micro-craft.md](micro-craft.md) 第 4.2 节的逐位滚轮数字过渡（按 `Intl.NumberFormat` 分段比对、增减方向滚动、上下 `mask-image` 柔边渐隐与减少运动瞬切） | 不绑定第三方数字组件包；补充真实倒计时直切不拖尾与高频流式节流护栏 |
+| [lucide-animated (`pqoqubbw/icons`)](https://github.com/pqoqubbw/icons) | commit [`c7324af9a2c391b3f9e99694ba6e2b9650603e44`](https://github.com/pqoqubbw/icons/tree/c7324af9a2c391b3f9e99694ba6e2b9650603e44)（2026-12-14） | MIT | [micro-craft.md](micro-craft.md) 第 4.2 节的状态/主动作驱动 SVG 路径微动效图标原则，以及精细指针 Hover 与触屏状态分流 | 不绑定 Lucide 或 React 图标集，禁止无因果常驻循环晃动 |
+| [tailwindcss-motion by RomboHQ](https://github.com/romboHQ/tailwindcss-motion) | commit [`da5ffc26d3243ddc20ed6792ec7e0c3e7ecc7d3a`](https://github.com/romboHQ/tailwindcss-motion/tree/da5ffc26d3243ddc20ed6792ec7e0c3e7ecc7d3a)（2025-06-10） | MIT | [motion.md](motion.md) 第 5 节的纯 CSS `linear()` 采样曲线近似弹簧（用于无 JS 物理库场景的离散过渡） | 不绑定 Tailwind 插件；核查其源码未内置 `prefers-reduced-motion` 自动降级，故本技能强制要求显式减少运动覆写，并禁止替代可中断拖拽手势 |
+| [Magic UI](https://github.com/magicuidesign/magicui) | commit [`3b75c0bc973ffd6d9b04701d5801f1dfe702e59a`](https://github.com/magicuidesign/magicui/tree/3b75c0bc973ffd6d9b04701d5801f1dfe702e59a)（2026-12-25） | MIT | [motion.md](motion.md) 第 8 节的 View Transitions 触发点圆形扩散主题切换及视口百分比坐标（规避高分屏分数 DPI 缩放偏移） | 明确拒绝霓虹渐变卡、彩虹按钮、流星/粒子背景与逐区块 `blur-fade` 等营销装饰模板作为默认；不绑定 shadcn `@magicui` registry |
 
 ## 源间冲突与本技能的显式取舍
 
@@ -28,6 +33,7 @@ LeoForge Design 是独立的设计决策方法，不是任何厂商官方设计�
 6. **行业查表色板与预览页 vs 产品推导**：UI/UX Pro Max 擅长基于行业 CSV 快速检索色板、样式与技术栈提示，并输出通用色卡 `preview.html`。**本技能坚持产品推导与真实首屏优先**：不以行业查表替代五句 Direction 与反事实自测；预览沙箱必须渲染本产品真实首屏、遵守 [typography.md](typography.md) 字体栈与亮暗独立对比，仅在环境同时装有 UI/UX Pro Max 时将其作为可选只读索引（如技术栈陷阱与 RTL 兼容等级参考）。
 7. **目标尺寸与 WCAG 2.2 分层**：原生 App 指南（Apple HIG `44pt`、Material `48dp`）常被混用到 Web 端。**本技能采用 UI/UX Pro Max 核对后的平台分流与 AA/AAA 边界**：Web 指针目标按 WCAG 2.2 AA `24×24 CSS px`（含合规例外），移动端触控按 `44pt / 48dp` 与 `8px/8dp` 间距，不把 AAA 增强条款（如焦点完整不被遮挡）误写成 AA 硬阻断。
 8. **精工简约 vs 单一极简风格**：追求“简约并不简单”容易滑向把所有产品做成同一种冷灰极简 SaaS。**本技能把 L3 拆成两层**：底层通用微工艺物理（同心圆角、光学对齐、0px 锁宽 Loading、亮暗独立层级、浏览器表面接管）跨风格生效；表层材质语法拆为四大无品牌绑定的物理坐标系，仍服从 brief 主权与表面模式权限。
+9. **纯 CSS `linear()` 弹簧与特效库筛选 vs 真物理手势**：社区动效库常把营销装饰（霓虹边框、流星粒子、卡通果冻）与实用微交互混装，或以纯 CSS 曲线覆盖全部动画且漏掉减少运动降级。**本技能按因果与输入方式分流**：只吸收服务于状态反馈、零跳动交接与防误触的通用微物理；纯 CSS `linear()` 仅限无 JS 库场景下的离散过渡并强制配 `prefers-reduced-motion` 覆写，可拖拽/可中断手势仍由真物理弹簧与速度交接负责；同一批核查的 `webkul/micron`（2018 停更、偏卡通果冻过冲）与 `basmilius/meteocons`（垂直天气素材）不纳入通用方法。
 
 ## 许可与归因说明
 

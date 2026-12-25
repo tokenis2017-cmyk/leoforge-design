@@ -2,7 +2,7 @@
 name: leoforge-design
 description: Design, critique, refine, and implement distinctive, usable interfaces by deriving a coherent visual language from the actual product, audience, content, platform, and task. Use for UI/UX, interaction, responsive layout, visual systems, app and website design, or eliminating generic AI-generated patterns. No default palette, brand, industry, typography, layout, or technology stack. Not for backend-only tasks.
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
 ---
 
 # LeoForge Design · 设计决策方法
@@ -41,14 +41,14 @@ metadata:
 | 意图 | 读取参考 | 完成判据 |
 |---|---|---|
 | 局部精修 / polish | [workflow.md](references/workflow.md)「局部修改」、[visual-system.md](references/visual-system.md)、[micro-craft.md](references/micro-craft.md) | 保留范围外品牌与行为；最小改动与组件微工艺有实机前后对照 |
-| 精工微细节 / micro-craft | [micro-craft.md](references/micro-craft.md)、[preview-workflow.md](references/preview-workflow.md) | 同心圆角、光学对齐、0px 锁宽 Loading、亮暗独立光影阶梯、四大交互微物理与 175%/200% 微距实拍自审通过 |
+| 精工微细节 / micro-craft | [micro-craft.md](references/micro-craft.md)、[preview-workflow.md](references/preview-workflow.md) | 同心圆角、光学对齐、0px 锁宽 Loading、亮暗独立光影阶梯、点击后半秒因果微交互（滚轮数字/长按蓄力/锁宽换态/边界墙/骨架交接）与 175%/200% 微距实拍自审通过 |
 | 去模板 / 降噪 | [visual-system.md](references/visual-system.md)「布局、形状与素材」与注意力预算、[quality-gate.md](references/quality-gate.md)「审美判断」 | 注意力集中到一个主亮点；模板痕迹有业务理由或已移除；换名测试不通过通用模板 |
 | 新方向 / 重设计 | [workflow.md](references/workflow.md)「全新界面 / 大规模产品重设计」、[product-patterns.md](references/product-patterns.md)、[preview-workflow.md](references/preview-workflow.md) | 五句 Direction、候选派生或明确 brief 豁免、紧凑计划复审与（可用时）预览确认齐备后才写生产码 |
 | 先预览再实施 / preview | [preview-workflow.md](references/preview-workflow.md)、[quality-gate.md](references/quality-gate.md) | 隔离预览沙箱含真实首屏与 Token 标本；Playwright 127.0.0.1 探针与亮/暗/窄屏截图自审通过并锁定契约后再实施 |
 | 图表与地图 / data-viz | [data-viz.md](references/data-viz.md)、[product-patterns.md](references/product-patterns.md)「Monitor」 | 图形匹配数据关系、量级降级与无障碍回退完整；地图归属可见、分级填色归一化且弹窗无 XSS |
 | 评审 / critique | [quality-gate.md](references/quality-gate.md) | 先看真实渲染再下判断；发现按严重度、证据、影响与修复记录；说明未验证项 |
 | 排版 / typeset | [typography.md](references/typography.md) | 字体栈、字阶、行高、字距、字重与 `lang` 统一且实际渲染字体已核对 |
-| 动效 / animate | [motion.md](references/motion.md) | 有 motion thesis；可中断、速度交接与减少运动替代明确；有录屏或逐帧证据 |
+| 动效 / animate | [motion.md](references/motion.md) | 有 motion thesis；可中断、速度交接、纯 CSS 弹簧边界、原点扩散主题切换与减少运动替代明确；有录屏或逐帧证据 |
 | 文案 / clarify | [copy.md](references/copy.md) | 动作与结果同名、错误可恢复、空态分类正确；逐屏清单通过 |
 | 韧性 / harden | [workflow.md](references/workflow.md)「韧性契约」、[quality-gate.md](references/quality-gate.md)「实际验证」 | 长文本、本地化、RTL、并发、离线、权限与中断场景有行为与验证证据 |
 | 图像 / visuals | [visuals.md](references/visuals.md) | 先判断是否真需要图像；素材来源、版权、alt、清晰度与实机落位已核对 |

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.0 — 2026-12-25
+
+- 扩展 [references/micro-craft.md](references/micro-craft.md)：新增“高频‘点击后半秒’因果特效与异步交接”（第 4.2 节）并强化原子组件微状态，纳入跨技术栈的**逐位滚轮数字（Digit-by-Digit Number Roll）**、**数据变更瞬时闪回（Value Flash）**、**长按蓄力防误触（Hold-to-Confirm，含漂移取消/失焦复位/吞点击/键盘等价）**、**原地锁宽换态标签与状态驱动 SVG 图标（Status Tag / Copy / Icon Morph）**、**步进器边界墙与刻度磁吸（Limit Wall & Detents）**、**Switch 拖拽速度甩动**以及**骨架屏/低清模糊渐进/恒速流式微光无跳动交接**。
+- 扩展 [references/motion.md](references/motion.md)：在第 5 节补充**纯 CSS `linear()` 弹簧近似曲线**（面向零依赖预览沙箱与无 JS 库离散过渡，明确禁止替代可中断拖拽手势并强制显式 `prefers-reduced-motion` 覆写）；在第 8 节补充**View Transitions 触发点圆形扩散主题切换**及视口百分比坐标规范（规避 Windows 150% 等分数 DPI 缩放屏定位偏移）。
+- 更新 [SKILL.md](SKILL.md) 至 `2.4.0`，同步更新 [references/quality-gate.md](references/quality-gate.md) 微工艺与动效验收清单、[references/influences.md](references/influences.md) 来源台账与取舍（登记 `interior`、`NumberFlow`、`lucide-animated`、`tailwindcss-motion`、`Magic UI` 五项 MIT 源及明确拒绝项）及 [README.md](README.md)。
+
 ## 2.3.0 — 2026-12-25
 
 - 新增 [references/micro-craft.md](references/micro-craft.md)：建立 L3 精工简约与组件微观工艺体系（“100% 平静、200% 精工”），覆盖同心圆角定律（`R_in = max(0, R_out - padding)`）、光学内边距与缩放无关共享滑块定位、标题呼吸比、OKLCH 有色中性灰与暗色三阶明度+顶光折射、七类原子组件微状态与四大经 Playwright 实证的高阶微交互（Switch 按压轴向拉伸、Tooltip 组内预热机制、Toast 景深堆叠与展开、Popover 来源锚定与退出快于入场），以及无品牌绑定的四大前沿材质语法坐标系（光学透射 / 色调纸面 / 精密数字光影 / 建筑与硬件触觉）。
