@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.2.0 — 2026-12-25
+
+- 新增 [references/preview-workflow.md](references/preview-workflow.md)：建立“先预览再实施（Preview-Before-Implementation）”五步闭环与 Playwright MCP 实机预检协议（含短生命周期 `127.0.0.1` 回环托管以规避 `file://` 拦截、路径隔离与清理、0 Console Error 门禁、标准化 DOM/CJK/WCAG 2.2 探针、多视口与亮/暗/高对比/减少运动仿真矩阵、优雅降级及与外部检索技能的主从协同边界）。
+- 新增 [references/data-viz.md](references/data-viz.md)：覆盖图表按数据关系选型与反例、SVG/Canvas/聚合量级降级阈值、实时流式暂停、图表无障碍回退，以及 Web 地图硬约束（瓦片归属首屏可见、分级填色归一化比率、感知均匀色带、防 XSS 弹窗文本、点聚合/矢量瓦片、键盘非拖拽导航与相机减少运动）。
+- 融合并改写 `ui-ux-pro-max`（MIT）的高价值交互与无障碍机制：在 [references/workflow.md](references/workflow.md) 与 [references/quality-gate.md](references/quality-gate.md) 补齐 WCAG 2.2 AA/AAA 分层边界（焦点不被遮挡、拖拽单指针替代、Web 24px vs iOS 44pt / Android 48dp 目标尺寸分流、可访问认证不阻粘贴）、CJK/IME 合成输入安全（`isComposing` / `keyCode 229`）、高韧性表单与弹窗焦点闭环、紧凑控件与长 token 防爆、W3C DTCG Token 导出、三轴调性与冲突护栏及 Master + Page Override 非破坏持久化；在 [references/visual-system.md](references/visual-system.md) 补充图标语境语义三分法与亮暗双主题独立校验；在 [references/motion.md](references/motion.md) 补充常驻/加载/轮播动效的离屏与隐藏页暂停护栏。
+- 更新 [SKILL.md](SKILL.md) 至 `2.2.0`，显式直连路由 `data-viz.md` 与 `preview-workflow.md` 并补充按意图直达入口；更新 [references/influences.md](references/influences.md) 来源台账与源间取舍，明确拒绝行业刻板色板查表与弱 CJK 模板预览页。
+- 新增可选零依赖辅助脚本 `scripts/preview_kit.py`（提供 `probe`、`compile-tokens` 与 `scaffold` 三个子命令）及对应回归测试 `tests/test_preview_kit.py`，同时保持仅安装 `SKILL.md` 与 `references/` 即可零依赖独立运行。
+
 ## 2.1.0 — 2026-12-24
 
 - 新增 [references/motion.md](references/motion.md)：motion thesis、即时响应、1:1 拖拽与抓取偏移、指针捕获、可中断与速度交接、弹簧参数、固定过渡时长与 hover 稳定、动量投影与吸附、橡皮筋、空间一致性、材质深度、多模态反馈与减少运动等价替代。

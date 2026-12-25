@@ -4,15 +4,15 @@
 
 LeoForge Design 是独立的 Agent Skill，用于产品界面设计、优化、评审及实现。它从当前产品的用户、任务、内容、平台与品牌推导视觉语言，而不是套用某个流行的配色、布局或技术框架。
 
-当前状态：v2.1.0。融合了产品优先、表面分级、注意力预算、设计写作、手势与弹簧物理、真实渲染验收与中文/CJK 排印方法；仍是独立方法，不是 Apple、Anthropic、Unslop 或 Impeccable 的官方规范。
+当前状态：v2.2.0。融合了产品优先、表面分级、注意力预算、设计写作、手势与弹簧物理、图表与 Web 地图、WCAG 2.2/表单/IME 韧性、Playwright 先预览再实施闭环、真实渲染验收与中文/CJK 排印方法；仍是独立方法，不是 Apple、Anthropic、Unslop、Impeccable 或 UI/UX Pro Max 的官方规范。
 
 ## 核心
 
 - 设计由真实任务、信息层级、内容和交互反馈驱动。
 - 区分作业、阅读、说服、体验与监控等表面模式及“世界可占用层”，避免把所有产品做成相同的信息看板。
-- 全新或大改先写五句 Direction 与紧凑计划，做相似 prompt 反事实复审后再写码；局部小修豁免重型流程。
-- 文案先于容器定稿；动效从当前呈现值、速度交接与可中断物理出发；图像先判断是否必要再生产。
-- 基于实际渲染、真实行为、边界数据、可访问性及响应性能进行验收。
+- 全新或大改先写五句 Direction 与紧凑计划，做相似 prompt 反事实复审；环境具备 Playwright 时优先在隔离沙箱完成“先预览再实施”实机预检与确认后再写生产码；局部小修豁免重型流程。
+- 文案先于容器定稿；动效从当前呈现值、速度交接、可中断物理与离屏暂停出发；图表与地图遵循选型、量级降级、无障碍回退与防 XSS 底线；图像先判断是否必要再生产。
+- 基于实际渲染、真实行为、边界数据、WCAG 2.2 可访问性、亮暗双主题独立对比及响应性能进行验收。
 - **品牌可选、方法通用。** 不因为使用 Skill 就默认应用某个品牌、色板或字体；暖纸主题档案必须显式选择。
 
 适用于支持 Agent Skills (`SKILL.md`) 的编码与设计 Agent。技能运行无需第三方运行时、模型 API 或外部 CLI；Python 静态脚本只是可选辅助工具。
@@ -46,20 +46,23 @@ LICENSE                        Apache-2.0 许可证
 CHANGELOG.md                   版本记录
 CONTRIBUTING.md                维护、评审与分发约定
 references/
-  visual-system.md             由产品推导视觉系统与注意力预算
+  visual-system.md             由产品推导视觉系统、注意力预算与图标语境语义
   typography.md                排版唯一细则来源（含 CJK 硬约束）
   copy.md                      设计写作与微文案、逐屏文案验收
-  motion.md                    手势、弹簧、动量、材质与减少运动
+  motion.md                    手势、弹簧、动量、材质、离屏暂停与减少运动
   visuals.md                   真实图像判断、生成/获取与落位验收
+  data-viz.md                  图表选型、量级降级、无障碍回退与 Web 地图硬规
   product-patterns.md          表面模式与“世界可占用层”权限
-  workflow.md                  范围分流、计划复审门、方向派生与交付契约
-  quality-gate.md              反默认清单、实机验收与评审 rubric
+  workflow.md                  范围分流、计划复审门、表单/IME 韧性与交付契约
+  preview-workflow.md          先预览再实施五步闭环与 Playwright 实机协议
+  quality-gate.md              反默认清单、WCAG 2.2/双主题实机验收与评审 rubric
   brand-profile.md             可选暖纸主题示范（显式选择才加载，非默认品牌）
   influences.md                来源台账、许可与冲突取舍
 scripts/
   validate.py                  无第三方依赖的结构与隔离校验
   check_typography.py          可选：中文字体栈/字号/行高/字距静态检查
   audit_typography.py          可选：CJK 与 AI 样板痕迹静态提示
+  preview_kit.py               可选：Playwright DOM 探针与 W3C DTCG 预览沙箱脚手架
 tests/                         校验器与静态脚本回归测试
 .github/workflows/             自动化校验
 AUDIT.md、audit/               2026-12-24 对照审计记录（不属于技能安装内容）
@@ -78,7 +81,7 @@ python -m unittest discover -s tests -v
 
 ## 许可与来源
 
-本项目以 [Apache-2.0](LICENSE) 发布。方法参考了多个公开与社区技能的思路并独立改写；来源版本、许可、吸收项与明确取舍见 [influences.md](references/influences.md)。其中 Unslop 为 CC BY 4.0，作者 Damir Sokolovsky（@heydamir）；Apple Design 对照物为社区整理的 WWDC 笔记而非 Apple 官方规范；frontend-design 对照物为 Anthropic 官方 agent skill 而非 Claude 产品品牌规范。
+本项目以 [Apache-2.0](LICENSE) 发布。方法参考了多个公开与社区技能的思路并独立改写；来源版本、许可、吸收项与明确取舍见 [influences.md](references/influences.md)。其中 Unslop 为 CC BY 4.0，作者 Damir Sokolovsky（@heydamir）；UI/UX Pro Max 为 MIT；Apple Design 对照物为社区整理的 WWDC 笔记而非 Apple 官方规范；frontend-design 对照物为 Anthropic 官方 agent skill 而非 Claude 产品品牌规范。
 
 ## English
 
