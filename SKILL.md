@@ -2,7 +2,7 @@
 name: leoforge-design
 description: Design, critique, refine, and implement distinctive, usable interfaces by deriving a coherent visual language from the actual product, audience, content, platform, and task. Use for UI/UX, interaction, responsive layout, visual systems, app and website design, or eliminating generic AI-generated patterns. No default palette, brand, industry, typography, layout, or technology stack. Not for backend-only tasks.
 metadata:
-  version: "2.4.0"
+  version: "2.5.0"
 ---
 
 # LeoForge Design · 设计决策方法
@@ -31,12 +31,12 @@ metadata:
 2. **定义方向**：用任务、人物、情境、气质、视觉载体、目标语言排版策略（含 CJK 字体栈序与字阶跨度）和一个核心可记忆细节来描述方向，并按 [workflow.md](references/workflow.md) 形成五句 Direction 卡。未指定方向的重大视觉变化做候选世界派生；用户已给定方向或授权直接创作时跳过候选发散并记录依据。参考 [visual-system.md](references/visual-system.md)，字体、字阶与 CJK 硬约束见 [typography.md](references/typography.md)。全新界面或大规模重设计必须先写紧凑计划并对照 brief 复审，见 [workflow.md](references/workflow.md) 的两遍门。
 3. **选择表面模式**：操作、阅读、说服、体验、监控等可并存；按 [product-patterns.md](references/product-patterns.md) 的模式权限控制“世界”能占用哪些层，不套固定布局。涉及图表、仪表盘或 Web 地图时同时按 [data-viz.md](references/data-viz.md) 约束选型、量级降级、无障碍回退与地图归属/安全。
 4. **确定结构、状态与文案**：以实际使用流程安排导航、内容、控件、反馈和异常；真实标题、按钮与错误句先于字号和布局定稿，文案与微文案见 [copy.md](references/copy.md)。根据范围使用 [workflow.md](references/workflow.md) 的设计先行、表单/IME 与韧性契约。全新界面或重大改版推荐先按 [preview-workflow.md](references/preview-workflow.md) 产出零依赖单文件预览沙箱，在环境可用时经 Playwright 实机预检并获确认后再写入生产源码。
-5. **实现与打磨**：复用现有组件或平台原生能力，必要时构建产品专用组件。先确立结构、尺寸、字体栈与字阶、任务动作和状态，再打磨颜色、材质、组件微观工艺与动态；组件级光学几何、OKLCH 光影与七态精雕见 [micro-craft.md](references/micro-craft.md)，动效、手势、动量、离屏暂停与减少运动见 [motion.md](references/motion.md)，真实图像的判断、生成与落位见 [visuals.md](references/visuals.md)。生产实现采用项目已存在的技术栈，而不是本技能指定框架。
+5. **实现与打磨**：复用现有组件或平台原生能力，必要时构建产品专用组件。**涉及 Web（HTML/CSS/客户端 JS）任务时，先按 [modern-web.md](references/modern-web.md) 检查 `modern-web-guidance` 是否已安装（未安装则代替用户安装），并遵守其先检索、再拉取、遵循 Baseline 回退与框架适配的约定。**先确立结构、尺寸、字体栈与字阶、任务动作和状态，再打磨颜色、材质、组件微观工艺与动态；组件级光学几何、OKLCH 光影与七态精雕见 [micro-craft.md](references/micro-craft.md)，动效、手势、动量、离屏暂停与减少运动见 [motion.md](references/motion.md)，真实图像的判断、生成与落位见 [visuals.md](references/visuals.md)。生产实现采用项目已存在的技术栈，而不是本技能指定框架。
 6. **真实验证**：使用 [quality-gate.md](references/quality-gate.md) 进行审美与功能验证，查看实际渲染、字体命中与回退、当代反默认与容器边界、注意力预算、组件 200% 微距精工、文案状态、WCAG 2.2 与双主题独立对比、可复现手势与动效、操作、边界与性能；环境具备 Playwright 时可用 [preview-workflow.md](references/preview-workflow.md) 的同一探针与多视口/微距矩阵复验生产构建；明确未验证项，避免把静态检查当成实机通过。
 
 ## 按意图直达参考
 
-六步流程是总纲；明确意图直接读取下表对应小节，不必把全部参考塞进上下文，也不自动执行外部命令。
+六步流程是总纲；明确意图直接读取下表对应小节，不必把全部参考塞进上下文。除 Web 任务按 [modern-web.md](references/modern-web.md) 检查/安装与检索 `modern-web-guidance` 外，不自动执行外部命令。
 
 | 意图 | 读取参考 | 完成判据 |
 |---|---|---|
@@ -52,6 +52,7 @@ metadata:
 | 文案 / clarify | [copy.md](references/copy.md) | 动作与结果同名、错误可恢复、空态分类正确；逐屏清单通过 |
 | 韧性 / harden | [workflow.md](references/workflow.md)「韧性契约」、[quality-gate.md](references/quality-gate.md)「实际验证」 | 长文本、本地化、RTL、并发、离线、权限与中断场景有行为与验证证据 |
 | 图像 / visuals | [visuals.md](references/visuals.md) | 先判断是否真需要图像；素材来源、版权、alt、清晰度与实机落位已核对 |
+| Web 实现 / 现代平台 API | [modern-web.md](references/modern-web.md) | 已检查（未装则代为安装）`modern-web-guidance`；先检索拉取匹配指南并遵循 Baseline 回退与框架适配约定 |
 
 设计方法不自动授权修改生产源码、引入依赖、推送、发布或修改真实数据。视觉设计与交付范围保持一致。
 

@@ -1,6 +1,6 @@
 # 方法来源与取舍台账
 
-LeoForge Design 是独立的设计决策方法，不是任何厂商官方设计规范，也不代表固定主题。下面登记审计时实际核对过的来源版本、许可、吸收项与明确不采用项；台账用于追溯思路来源，不证明文本相似性或构成法律意见。核对日期：**2026-12-25**。
+LeoForge Design 是独立的设计决策方法，不是任何厂商官方设计规范，也不代表固定主题。下面登记审计时实际核对过的来源版本、许可、吸收项与明确不采用项；台账用于追溯思路来源，不证明文本相似性或构成法律意见。核对日期：**2026-12-28**。
 
 ## 来源台账
 
@@ -20,6 +20,7 @@ LeoForge Design 是独立的设计决策方法，不是任何厂商官方设计�
 | [lucide-animated (`pqoqubbw/icons`)](https://github.com/pqoqubbw/icons) | commit [`c7324af9a2c391b3f9e99694ba6e2b9650603e44`](https://github.com/pqoqubbw/icons/tree/c7324af9a2c391b3f9e99694ba6e2b9650603e44)（2026-12-14） | MIT | [micro-craft.md](micro-craft.md) 第 4.2 节的状态/主动作驱动 SVG 路径微动效图标原则，以及精细指针 Hover 与触屏状态分流 | 不绑定 Lucide 或 React 图标集，禁止无因果常驻循环晃动 |
 | [tailwindcss-motion by RomboHQ](https://github.com/romboHQ/tailwindcss-motion) | commit [`da5ffc26d3243ddc20ed6792ec7e0c3e7ecc7d3a`](https://github.com/romboHQ/tailwindcss-motion/tree/da5ffc26d3243ddc20ed6792ec7e0c3e7ecc7d3a)（2025-06-10） | MIT | [motion.md](motion.md) 第 5 节的纯 CSS `linear()` 采样曲线近似弹簧（用于无 JS 物理库场景的离散过渡） | 不绑定 Tailwind 插件；核查其源码未内置 `prefers-reduced-motion` 自动降级，故本技能强制要求显式减少运动覆写，并禁止替代可中断拖拽手势 |
 | [Magic UI](https://github.com/magicuidesign/magicui) | commit [`3b75c0bc973ffd6d9b04701d5801f1dfe702e59a`](https://github.com/magicuidesign/magicui/tree/3b75c0bc973ffd6d9b04701d5801f1dfe702e59a)（2026-12-25） | MIT | [motion.md](motion.md) 第 8 节的 View Transitions 触发点圆形扩散主题切换及视口百分比坐标（规避高分屏分数 DPI 缩放偏移） | 明确拒绝霓虹渐变卡、彩虹按钮、流星/粒子背景与逐区块 `blur-fade` 等营销装饰模板作为默认；不绑定 shadcn `@magicui` registry |
+| [Modern Web Guidance (`GoogleChrome/modern-web-guidance`)](https://github.com/GoogleChrome/modern-web-guidance) | 公开仓库 CLI 指南（核对 `SKILL.md` `--skill-version 2026_12_03-43a3eefc`） | Apache-2.0（代码）/ CC-BY-4.0（`guides/` 文档） | [modern-web.md](modern-web.md) 的 Web 任务协同机制：启动前检查安装状态（未装则代装）、`search → retrieve` 主工作流、Baseline 兼容回退、框架适配规范、`legacy-scan` 使用边界与一句式归因 | 不复制其指南全文进本仓库（通过实时 CLI 检索拉取）；不以英文通用规则覆盖 LeoForge 的 CJK 排印硬约束、审美判断与 brief 主权 |
 
 ## 源间冲突与本技能的显式取舍
 

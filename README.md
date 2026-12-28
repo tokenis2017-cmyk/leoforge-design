@@ -4,7 +4,7 @@
 
 LeoForge Design 是独立的 Agent Skill，用于产品界面设计、优化、评审及实现。它从当前产品的用户、任务、内容、平台与品牌推导视觉语言，而不是套用某个流行的配色、布局或技术框架。
 
-当前状态：v2.4.0。融合了产品优先、表面分级、注意力预算、设计写作、手势与弹簧物理（含纯 CSS `linear()` 离散弹簧与 View Transitions 原点主题切换）、组件微观工艺与点击后半秒因果微交互、四大材质语法轴、图表与 Web 地图、WCAG 2.2/表单/IME 韧性、Playwright 先预览再实施闭环、真实渲染验收与中文/CJK 排印方法；仍是独立方法，不是 Apple、Anthropic、Unslop、Impeccable、UI/UX Pro Max 或任何硬件/软件厂商的官方规范。
+当前状态：v2.5.0。融合了产品优先、表面分级、注意力预算、设计写作、手势与弹簧物理（含纯 CSS `linear()` 离散弹簧与 View Transitions 原点主题切换）、组件微观工艺与点击后半秒因果微交互、四大材质语法轴、图表与 Web 地图、WCAG 2.2/表单/IME 韧性、Playwright 先预览再实施闭环、真实渲染验收、中文/CJK 排印方法，并在 Web 任务中协同 [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance)；仍是独立方法，不是 Apple、Anthropic、Unslop、Impeccable、UI/UX Pro Max 或任何硬件/软件厂商的官方规范。
 
 ## 核心
 
@@ -15,7 +15,7 @@ LeoForge Design 是独立的 Agent Skill，用于产品界面设计、优化、�
 - 基于实际渲染、真实行为、边界数据、WCAG 2.2 可访问性、亮暗双主题独立对比及响应性能进行验收。
 - **品牌可选、方法通用。** 不因为使用 Skill 就默认应用某个品牌、色板或字体；暖纸主题档案必须显式选择。
 
-适用于支持 Agent Skills (`SKILL.md`) 的编码与设计 Agent。技能运行无需第三方运行时、模型 API 或外部 CLI；Python 静态脚本只是可选辅助工具。
+适用于支持 Agent Skills (`SKILL.md`) 的编码与设计 Agent。技能本身运行无需第三方运行时、模型 API 或外部 CLI；Python 静态脚本只是可选辅助工具。处理 **Web 前端（HTML / CSS / 客户端 JS）** 任务时，会按 [references/modern-web.md](references/modern-web.md) 检查协同技能 `modern-web-guidance` 是否已安装（未装则代为安装，CLI 需 Node.js 22+）并遵守其检索与回退约定。
 
 ## 安装
 
@@ -56,6 +56,7 @@ references/
   workflow.md                  范围分流、计划复审门、表单/IME 韧性与交付契约
   preview-workflow.md          先预览再实施五步闭环与 Playwright 实机协议
   micro-craft.md               精工简约、组件微观工艺与四大材质语法坐标系
+  modern-web.md                Modern Web Guidance 检查安装、检索与 Baseline 回退协同约定
   quality-gate.md              反默认清单、WCAG 2.2/双主题与 200% 微距实机验收
   brand-profile.md             可选暖纸主题示范（显式选择才加载，非默认品牌）
   influences.md                来源台账、许可与冲突取舍

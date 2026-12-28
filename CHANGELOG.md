@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.5.0 — 2026-12-28
+
+- 新增 [references/modern-web.md](references/modern-web.md)：关联 [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) 作为 Web 前端任务（HTML / CSS / 客户端 JS）的协同技能。调用本技能处理 Web 任务时，先检查 `modern-web-guidance` 是否已安装（未安装则优先按当前 Agent 对应方式代替用户安装），并遵守其 `search → retrieve` 主工作流、Baseline 兼容回退、框架适配规范、`legacy-scan` 使用边界及一句式归因约定；同时明确与 LeoForge Design 在审美、品牌与 CJK 排印硬约束上的权责边界。
+- 更新 [SKILL.md](SKILL.md) 至 `2.5.0`，直连路由 `references/modern-web.md` 并新增“Web 实现 / 现代平台 API”按意图直达入口。
+- 同步更新 [references/workflow.md](references/workflow.md)、[references/quality-gate.md](references/quality-gate.md)、[references/influences.md](references/influences.md)（登记 `GoogleChrome/modern-web-guidance` 来源与 Apache-2.0 / CC-BY-4.0 许可）、[README.md](README.md)、`scripts/validate.py` 与 `tests/test_validate.py`。
+
 ## 2.4.0 — 2026-12-25
 
 - 扩展 [references/micro-craft.md](references/micro-craft.md)：新增“高频‘点击后半秒’因果特效与异步交接”（第 4.2 节）并强化原子组件微状态，纳入跨技术栈的**逐位滚轮数字（Digit-by-Digit Number Roll）**、**数据变更瞬时闪回（Value Flash）**、**长按蓄力防误触（Hold-to-Confirm，含漂移取消/失焦复位/吞点击/键盘等价）**、**原地锁宽换态标签与状态驱动 SVG 图标（Status Tag / Copy / Icon Morph）**、**步进器边界墙与刻度磁吸（Limit Wall & Detents）**、**Switch 拖拽速度甩动**以及**骨架屏/低清模糊渐进/恒速流式微光无跳动交接**。
